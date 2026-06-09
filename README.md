@@ -35,7 +35,7 @@ generate_statistics.py  →  stats/STATISTICS.TXT + charts
 ### `process-csv.py`
 Converts JobTeaser `.xls` exports into intermediate `.txt` files (comma-delimited).
 
-Extracts: Last Name, First Name, time slot, programmes, study level (BSc/MSc/PhD/PDEng), languages
+Extracts: Last Name, First Name, time slot, programmes, study level (BSc/MSc/PhD/PDEng), Dutch-speaking
 
 ```
 python process-csv.py <input_folder> <output_folder> [--languages] [--study] [--faculty] [--non-slotted]
@@ -161,7 +161,7 @@ pip install pandas openpyxl python-docx matplotlib seaborn xlrd
 
 ```bash
 # 1. Parse JobTeaser exports
-python process-csv.py jobteaser_csvs event_txt --study
+python process-csv.py jobteaser_csvs event_txt --study --languages
 
 # 2. (Optional) Clean up filenames
 python normalize-names.py event_txt
@@ -169,11 +169,14 @@ python normalize-names.py event_txt
 # 3. Collect all unique participants with full columns
 python get-all-participants.py --as-is event_txt ATT_STATS.CSV ALL_STATS_UNKNOWN.CSV
 
-# 6a. Generate company sign-in sheets
+# 4. Generate company sign-in sheets
 python generate-attendance-sheets.py event_txt attendance_sheets
 
-# 6b. Generate live schedule overview
+# 5. Generate live schedule overview
 python generate-live-speeddates-sheet.py event_txt live_schedule.csv
+
+# 6. Combine stats from multiple events (if applicable)
+python combine_attendance_stats.py ALL_STATS.CSV ... ALL_STATS_COMBINED.CSV
 
 # 7. Generate statistics report
 python generate_statistics.py
